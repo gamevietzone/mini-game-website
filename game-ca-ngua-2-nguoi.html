@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cá ngựa truyền thống 4 người — GameZone</title>
+<meta name="description" content="Chơi cá ngựa truyền thống 4 người trên GameZone, mỗi người 4 quân, tung xúc xắc, ăn quân và về chuồng.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17134a,transparent 38%),#050611;color:#f4f4ff;font:16px system-ui,Segoe UI,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #34316c}
+.btn,button{border:0;border-radius:10px;padding:10px 15px;font-weight:800;color:white;background:linear-gradient(100deg,#7c3aed,#2563eb);cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#222747;border:1px solid #464b7e}
+h1{font-size:clamp(19px,4vw,27px);margin:0}main{max-width:1050px;margin:auto;padding:16px}
+.panel{background:#0d1022;border:1px solid #34316c;border-radius:16px;padding:14px;box-shadow:0 0 22px #7c3aed16}
+p{color:#c4cae9;line-height:1.55}.status{color:#67e8f9;font-weight:800;margin:12px 0;min-height:24px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+#board{width:100%;height:auto;display:block;background:#12152b;border-radius:12px;border:1px solid #34316c}
+.side{display:flex;flex-direction:column;gap:10px}.players{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.player{border:1px solid #353a65;border-radius:10px;padding:9px;font-size:13px}.player.active{box-shadow:0 0 13px currentColor;border-color:currentColor}
+.player b{display:block}.dice{font-size:52px;text-align:center;margin:5px}.tokens{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tokens button{background:#1a1d37;border:1px solid #464b7e;padding:8px;font-size:13px}.tokens button.available{outline:2px solid #22d3ee}
+.help{font-size:13px;color:#aab1d8}
+@media(max-width:760px){.game-layout{grid-template-columns:1fr}.side{order:-1}.players{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><header><a class="btn" href="index.html">⌂ Trang chủ</a><h1>🐎 Cá ngựa truyền thống — 4 người</h1></header>
+<main><div class="panel"><p>Luật cơ bản: 4 người chơi cùng thiết bị, mỗi người 4 quân. Tung được 6 để ra quân; đi theo chiều kim đồng hồ; ăn quân đối thủ khi đứng đúng ô (trừ ô an toàn); đưa quân vào đường về đích và cần số chính xác để vào chuồng. Tung 6 được thêm lượt.</p>
+<div class="status" id="status">Bắt đầu: lượt Xanh dương. Nhấn Tung xúc xắc.</div>
+<div class="game-layout"><div><svg id="board" viewBox="0 0 600 600" aria-label="Bàn cá ngựa truyền thống"></svg></div>
+<aside class="side"><div class="panel"><div class="players" id="players"></div><div class="dice" id="dice">🎲</div><div class="actions"><button id="roll">🎲 Tung xúc xắc</button><button id="restart" class="secondary">Chơi lại</button></div><p class="help" id="instruction">Tung xúc xắc để bắt đầu lượt.</p></div>
+<div class="panel"><b>Chọn quân để di chuyển</b><p class="help">Sau khi tung xúc xắc, bấm một quân hợp lệ bên dưới hoặc trực tiếp trên bàn.</p><div class="tokens" id="tokens"></div></div></aside></div></div></main>
+<script>
+const names=['Xanh dương','Đỏ','Xanh lá','Vàng'], colors=['#38bdf8','#fb7185','#4ade80','#facc15'], light=['#164e75','#7f1d35','#14532d','#713f12'];
+// Route vòng ngoài gồm 52 ô, hướng di chuyển theo chiều kim đồng hồ.
+const route=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+// Starting squares and home lanes; each color start is spaced 13 spaces.
+const starts=[0,13,26,39];
+const lanes=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[13,7],[12,7],[11,7],[10,7],[9,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[1,7],[2,7],[3,7],[4,7],[5,7]]];
+const yardBases=[{x:25,y:25},{x:375,y:25},{x:25,y:375},{x:375,y:375}]; // pixel coordinate base rectangles
+let pieces,turn,rollVal,hasRolled,done,extraTurn;
+const safeSet=new Set([0,8,13,21,26,34,39,47]); // designated safe spaces on shared track
+const svg=document.querySelector('#board');
+function cellCenter(c,r){return [20+c*40,20+r*40]}
+function svgEl(tag,attrs,content=''){return `<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}>${content}</${tag}>`}
+function renderBoard(){
+ let s=svgEl('rect',{x:0,y:0,width:600,height:600,fill:'#11152b'});
+ // four colored yards
+ const yards=[{x:20,y:20,c:0},{x:380,y:20,c:1},{x:20,y:380,c:2},{x:380,y:380,c:3}];
+ for(const y of yards){s+=svgEl('rect',{x:y.x,y:y.y,width:200,height:200,rx:12,fill:light[y.c],stroke:colors[y.c],'stroke-width':3});
+ s+=svgEl('rect',{x:y.x+38,y:y.y+38,width:124,height:124,rx:10,fill:'#11152b',stroke:colors[y.c],'stroke-width':2});
+ for(let t=0;t<4;t++){let x=y.x+60+(t%2)*80,yy=y.y+60+Math.floor(t/2)*80;s+=svgEl('circle',{cx:x,cy:yy,r:22,fill:colors[y.c],stroke:'#fff','stroke-width':2,opacity:.9})}}
+ // shared path
+ route.forEach((cr,i)=>{let [x,y]=cellCenter(cr[0],cr[1]);let c=starts.indexOf(i);let fill=c>=0?colors[c]:(safeSet.has(i)?'#343b60':'#e8eaf6');s+=svgEl('rect',{x:x-19,y:y-19,width:38,height:38,rx:5,fill,stroke:'#4d527a','stroke-width':1.5});if(safeSet.has(i))s+=svgEl('text',{x,y:y+7,'text-anchor':'middle','font-size':20,fill:'#11152b'},'★')});
+ // home lanes
+ lanes.forEach((lane,c)=>lane.forEach((cr,j)=>{let [x,y]=cellCenter(cr[0],cr[1]);s+=svgEl('rect',{x:x-19,y:y-19,width:38,height:38,rx:5,fill:colors[c],opacity:.72,stroke:'#fff','stroke-width':1.2});s+=svgEl('text',{x,y:y+6,'text-anchor':'middle','font-size':14,fill:'#11152b'},String(j+1))}));
+ // center finish star
+ s+=svgEl('polygon',{points:'300,220 320,280 380,280 332,315 350,375 300,340 250,375 268,315 220,280 280,280',fill:'#a78bfa',stroke:'#fff','stroke-width':2});
+ s+=svgEl('text',{x:300,y:302,'text-anchor':'middle','font-size':16,fill:'#080817','font-weight':'bold'},'ĐÍCH');
+ svg.innerHTML=s;renderPieces();
+}
+function pieceLocation(c,p){
+ let v=pieces[c][p];
+ if(v===-1){const bx=[100,500,100,500][c],by=[100,100,500,500][c];return [bx+(p%2?55:-55),by+(p<2?-55:55),'yard']}
+ if(v<52){let idx=(starts[c]+v)%52;let cr=route[idx];let [x,y]=cellCenter(cr[0],cr[1]);return [x+(p%2?7:-7),y+(p<2?-7:7),'track',idx]}
+ if(v<57){let cr=lanes[c][v-52];let [x,y]=cellCenter(cr[0],cr[1]);return [x+(p%2?7:-7),y+(p<2?-7:7),'lane']}
+ return [300+(c-1.5)*16+(p%2?6:-6),300+(p<2?-6:6),'home']
+}
+function renderPieces(){
+ let s=svg.innerHTML; // existing board SVG
+ // Strip prior token circles, then add current positions; svg content rebuild via renderBoard base each time avoided by token layer
+ let old=document.getElementById('token-layer');if(old)old.remove();
+ let layer=document.createElementNS('http://www.w3.org/2000/svg','g');layer.setAttribute('id','token-layer');
+ pieces.forEach((arr,c)=>arr.forEach((v,p)=>{let [x,y,zone,idx]=pieceLocation(c,p);let circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx',x);circle.setAttribute('cy',y);circle.setAttribute('r',14);circle.setAttribute('fill',colors[c]);circle.setAttribute('stroke','#fff');circle.setAttribute('stroke-width',2);circle.setAttribute('cursor','pointer');circle.setAttribute('data-c',c);circle.setAttribute('data-p',p);circle.setAttribute('opacity',done?0.8:1);circle.addEventListener('click',()=>choose(c,p));layer.appendChild(circle);let text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('x',x);text.setAttribute('y',y+5);text.setAttribute('text-anchor','middle');text.setAttribute('font-size',12);text.setAttribute('font-weight','bold');text.setAttribute('fill','#08101d');text.setAttribute('pointer-events','none');text.textContent=String(p+1);layer.appendChild(text)}));
+ svg.appendChild(layer);
+}
+function canMove(c,p){
+ if(!hasRolled||done||c!==turn)return false;let v=pieces[c][p];
+ if(v===-1)return rollVal===6;
+ if(v===57)return false;
+ return v+rollVal<=57;
+}
+function renderUI(){
+ const players=document.querySelector('#players');players.innerHTML='';
+ names.forEach((n,c)=>{let box=document.createElement('div');box.className='player'+(c===turn&&!done?' active':'');box.style.color=colors[c];box.innerHTML=`<b>${n} ${c===turn&&!done?'◀':''}</b><span>Đã về chuồng: ${pieces[c].filter(v=>v===57).length}/4</span>`;players.appendChild(box)});
+ const tokens=document.querySelector('#tokens');tokens.innerHTML='';
+ for(let p=0;p<4;p++){let b=document.createElement('button');b.textContent=`${names[turn]} • quân ${p+1} (${pieces[turn][p]===-1?'trong chuồng':pieces[turn][p]===57?'đã về đích':pieces[turn][p]+' bước'})`;b.disabled=!canMove(turn,p);if(canMove(turn,p))b.classList.add('available');b.onclick=()=>choose(turn,p);tokens.appendChild(b)}
+ document.querySelector('#roll').disabled=hasRolled||done;
+ document.querySelector('#dice').textContent=rollVal?['⚀','⚁','⚂','⚃','⚄','⚅'][rollVal-1]:'🎲';
+}
+function choose(c,p){
+ if(!canMove(c,p))return;
+ let v=pieces[c][p],newv=v===-1?0:v+rollVal;
+ // moving into exact finish: index 57 means home
+ pieces[c][p]=newv;
+ // capture if lands on shared track square; safe squares cannot be captured
+ if(newv<52){let idx=(starts[c]+newv)%52;if(!safeSet.has(idx)){for(let opp=0;opp<4;opp++)if(opp!==c)for(let q=0;q<4;q++){let ov=pieces[opp][q];if(ov>=0&&ov<52&&(starts[opp]+ov)%52===idx)pieces[opp][q]=-1;}}}
+ hasRolled=false;rollVal=0;
+ if(pieces[c].every(v=>v===57)){done=true;document.querySelector('#status').textContent=`🏆 ${names[c]} thắng! Cả 4 quân đã về chuồng.`;document.querySelector('#instruction').textContent='Nhấn Chơi lại để bắt đầu ván mới.'}
+ else if(extraTurn){extraTurn=false;document.querySelector('#status').textContent=`${names[c]} tung được 6 — được thêm lượt!`;document.querySelector('#instruction').textContent='Tung xúc xắc tiếp.'}
+ else{turn=(turn+1)%4;document.querySelector('#status').textContent=`Lượt ${names[turn]}. Nhấn Tung xúc xắc.`;document.querySelector('#instruction').textContent='Đến lượt người chơi kế tiếp.'}
+ renderBoard();renderUI();
+}
+function roll(){
+ if(hasRolled||done)return;rollVal=Math.floor(Math.random()*6)+1;hasRolled=true;extraTurn=rollVal===6;
+ const valid=pieces[turn].some((v,p)=>canMove(turn,p));
+ document.querySelector('#status').textContent=`${names[turn]} tung được ${rollVal}.`;
+ if(!valid){hasRolled=false;rollVal=0;if(extraTurn){document.querySelector('#status').textContent+=` Không có quân hợp lệ; lượt thêm do 6 được giữ, hãy tung lại.`}else{turn=(turn+1)%4;document.querySelector('#status').textContent+=` Không có nước đi; chuyển lượt.`}}
+ else document.querySelector('#instruction').textContent='Chọn một quân sáng/khả dụng để di chuyển.';
+ renderUI();
+}
+function reset(){pieces=Array.from({length:4},()=>[-1,-1,-1,-1]);turn=0;rollVal=0;hasRolled=false;done=false;extraTurn=false;document.querySelector('#status').textContent='Bắt đầu: lượt Xanh dương. Nhấn Tung xúc xắc.';document.querySelector('#instruction').textContent='Tung xúc xắc để bắt đầu lượt.';renderBoard();renderUI()}
+document.querySelector('#roll').onclick=roll;document.querySelector('#restart').onclick=reset;reset();
+</script></body></html>
