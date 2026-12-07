@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Né Chướng Ngại Vật - Web Game</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#101426;color:#f5f7ff;font-family:system-ui,Segoe UI,Arial;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:18px}
+  .wrap{width:min(900px,100%);text-align:center}.panel{background:#1b2138;border:1px solid #343d60;border-radius:18px;padding:18px;box-shadow:0 18px 55px #0005}
+  h1{margin:0 0 6px;font-size:clamp(24px,5vw,38px)} p{margin:5px 0 15px;color:#c4cbe3}
+  .stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0}.stat{background:#11182b;padding:9px 18px;border-radius:12px;border:1px solid #303956}
+  canvas{display:block;width:100%;max-width:800px;margin:auto;border-radius:12px;background:#101a2e;border:1px solid #3c4b72;touch-action:none}
+  button{background:#6d78ff;color:white;border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 5px}
+  button:hover{filter:brightness(1.1)} .controls{color:#bfc8e7;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<h1>🚀 Né Chướng Ngại Vật</h1><p>Điều khiển phi thuyền, né thiên thạch và sống càng lâu càng tốt!</p>
+<div class="stats"><div class="stat">Điểm: <b id="score">0</b></div><div class="stat">Kỷ lục: <b id="best">0</b></div><div class="stat">Trạng thái: <b id="status">Sẵn sàng</b></div></div>
+<canvas id="game" width="800" height="480" aria-label="Trò chơi né thiên thạch"></canvas>
+<div><button id="start">▶ Bắt đầu / Chơi lại</button><button id="pause">⏸ Tạm dừng</button></div>
+<div class="controls">Máy tính: dùng ← → hoặc A/D để di chuyển. Điện thoại: chạm và kéo phi thuyền.</div>
+</div></div>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),statusEl=document.getElementById('status');
+let player,rocks,score,best=Number(localStorage.getItem('meteorBest')||0),running=false,paused=false,over=false,keys={},last=0,spawn=0;
+bestEl.textContent=best;
+function reset(){player={x:400,y:420,w:42,h:34,speed:6};rocks=[];score=0;spawn=0;running=true;paused=false;over=false;scoreEl.textContent=0;statusEl.textContent='Đang chơi';last=performance.now();requestAnimationFrame(loop)}
+function drawShip(){ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#74e6ff';ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(20,15);ctx.lineTo(0,8);ctx.lineTo(-20,15);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-3,5,0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawRock(r){ctx.fillStyle='#ff8b6b';ctx.beginPath();ctx.moveTo(r.x-r.r*.8,r.y-r.r*.2);ctx.lineTo(r.x-r.r*.4,r.y-r.r*.9);ctx.lineTo(r.x+r.r*.5,r.y-r.r*.7);ctx.lineTo(r.x+r.r,r.y+r.r*.1);ctx.lineTo(r.x+r.r*.3,r.y+r.r*.8);ctx.lineTo(r.x-r.r*.6,r.y+r.r*.6);ctx.closePath();ctx.fill()}
+function background(){ctx.fillStyle='#101a2e';ctx.fillRect(0,0,800,480);ctx.fillStyle='#ffffff';for(let i=0;i<70;i++){let x=(i*97)%800,y=(i*53+score*1.2)%480;ctx.globalAlpha=.25+(i%5)*.12;ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1}
+function loop(t){if(!running||paused)return;let dt=Math.min((t-last)/16.67,2);last=t;background();
+ if(keys.ArrowLeft||keys.a||keys.A)player.x-=player.speed*dt;if(keys.ArrowRight||keys.d||keys.D)player.x+=player.speed*dt;
+ player.x=Math.max(25,Math.min(775,player.x));spawn+=dt;
+ if(spawn>Math.max(14,38-score*.025)){spawn=0;let r=18+Math.random()*20;rocks.push({x:r+Math.random()*(800-2*r),y:-r,r,speed:2.3+Math.random()*1.5+score*.008})}
+ rocks.forEach(r=>{r.y+=r.speed*dt;drawRock(r)});
+ rocks=rocks.filter(r=>r.y<510);drawShip();
+ score+=dt*.12;scoreEl.textContent=Math.floor(score);
+ for(const r of rocks){let dx=r.x-player.x,dy=r.y-player.y;if(Math.hypot(dx,dy)<r.r+17){endGame();return}}
+ requestAnimationFrame(loop)}
+function endGame(){running=false;over=true;statusEl.textContent='Thua cuộc';let s=Math.floor(score);if(s>best){best=s;localStorage.setItem('meteorBest',best);bestEl.textContent=best}background();rocks.forEach(drawRock);drawShip();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 42px system-ui';ctx.fillText('GAME OVER',400,220);ctx.font='22px system-ui';ctx.fillText('Điểm của bạn: '+s,400,260);ctx.font='16px system-ui';ctx.fillText('Nhấn “Bắt đầu / Chơi lại” để thử lần nữa',400,300)}
+document.getElementById('start').onclick=reset;
+document.getElementById('pause').onclick=()=>{if(!running)return;paused=!paused;statusEl.textContent=paused?'Tạm dừng':'Đang chơi';if(!paused){last=performance.now();requestAnimationFrame(loop)}else{ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.font='bold 36px system-ui';ctx.fillText('TẠM DỪNG',400,240)}};
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+function moveTouch(e){let rect=canvas.getBoundingClientRect();player.x=(e.clientX-rect.left)*800/rect.width}
+canvas.addEventListener('pointerdown',e=>{if(running&&!paused){canvas.setPointerCapture(e.pointerId);moveTouch(e)}});
+canvas.addEventListener('pointermove',e=>{if(running&&!paused&&e.buttons)moveTouch(e)});
+background();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 30px system-ui';ctx.fillText('Sẵn sàng bay?',400,220);ctx.font='18px system-ui';ctx.fillText('Bấm Bắt đầu để chơi',400,260);
+</script>
+</body></html>
