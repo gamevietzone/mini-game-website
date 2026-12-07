@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cá ngựa nhiều người | GameZone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050611;color:#f4f4ff;font:16px system-ui}
+header,main{padding:14px}header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #34316c}
+a,button,select{background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none}
+select{background:#171a35;border:1px solid #414577}button:disabled{opacity:.35;cursor:not-allowed}
+.panel{max-width:900px;margin:10px auto;background:#0d1022;border:1px solid #34316c;border-radius:14px;padding:14px}
+.status{color:#67e8f9;font-weight:bold}.settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.track{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:15px 0}.cell{aspect-ratio:1;background:#161a35;border:1px solid #414577;border-radius:7px;display:grid;place-items:center;font-size:clamp(10px,2.5vw,20px);overflow:hidden}
+.p0{background:#164e75}.p1{background:#5b2176}.p2{background:#166534}.p3{background:#9a3412}.playerbox{border:1px solid #414577;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.active{border-color:#67e8f9;box-shadow:0 0 10px #164e75}.dice{font-size:24px;min-width:35px}
+</style></head><body>
+<header><a href="index.html">⌂ Trang chủ</a><h2>🐎 Cá ngựa — 2, 3 hoặc 4 người</h2></header>
+<main><div class="panel">
+<div class="settings"><label for="count">Số người chơi:</label><select id="count"><option value="2">2 người</option><option value="3">3 người</option><option value="4" selected>4 người</option></select><button id="start">Bắt đầu ván mới</button></div>
+<p>Chọn số người, sau đó mỗi người bấm nút <b>Tung xúc xắc</b> ở khung của mình khi đến lượt. Mỗi người có 4 quân; cần tung 6 để ra quân. Đi đủ 40 bước để đưa quân về đích (bản luật mini).</p>
+<div class="status" id="status">Chọn số người và bắt đầu.</div><div id="players"></div><div class="track" id="track"></div><p id="summary"></p>
+</div></main>
+<script>
+const LEN=40,colors=['🔵','🟣','🟢','🟠'];let count=4,pos=[],turn=0,rolled=false,done=false,lastDie=[];
+function start(){count=+document.querySelector('#count').value;pos=Array.from({length:count},()=>[-1,-1,-1,-1]);lastDie=Array(count).fill('—');turn=0;rolled=false;done=false;document.querySelector('#status').textContent='Lượt '+playerName(turn)+' — hãy tung xúc xắc.';render()}
+function playerName(i){return 'Người chơi '+(i+1)}
+function render(){
+ const boxes=document.querySelector('#players');boxes.innerHTML='';
+ for(let p=0;p<count;p++){let b=document.createElement('div');b.className='playerbox'+(p===turn&&!done?' active':'');let label=document.createElement('span');label.innerHTML='<b>'+colors[p]+' '+playerName(p)+'</b> • Đích: '+pos[p].filter(x=>x===LEN).length+'/4 • Xúc xắc: <span class="dice">'+lastDie[p]+'</span>';
+ let btn=document.createElement('button');btn.textContent='🎲 Tung xúc xắc — '+playerName(p);btn.disabled=done||rolled||p!==turn;btn.onclick=()=>roll(p);b.append(label,btn);boxes.appendChild(b)}
+ let el=document.querySelector('#track');el.innerHTML='';
+ for(let i=0;i<LEN;i++){let c=document.createElement('div');c.className='cell';let occupants=[];for(let p=0;p<count;p++){pos[p].forEach((v,k)=>{if(v===i)occupants.push(colors[p]+(k+1))})}
+ c.textContent=occupants.length?occupants.join(' '):(i===0?'🏁':'·');if(occupants.length)c.classList.add('p'+(pos.findIndex(a=>a.includes(i))));el.appendChild(c)}
+ document.querySelector('#summary').textContent=pos.map((a,p)=>colors[p]+' Người chơi '+(p+1)+': '+a.filter(x=>x===LEN).length+'/4 quân về đích').join(' • ');
+}
+function roll(p){if(done||rolled||p!==turn)return;rolled=true;let n=1+Math.floor(Math.random()*6);lastDie[p]=n;document.querySelector('#status').textContent=playerName(p)+' tung được '+n+'.';
+ let choices=pos[p].map((v,i)=>({v,i})).filter(x=>x.v<LEN&&(x.v<0?n===6:x.v+n<=LEN));
+ if(choices.length){let pick=choices.sort((a,b)=>b.v-a.v)[0];pos[p][pick.i]=pick.v<0?0:pick.v+n;}
+ if(pos[p].every(v=>v===LEN)){done=true;document.querySelector('#status').textContent='🏆 '+playerName(p)+' thắng ván!';}
+ else if(n===6){rolled=false;document.querySelector('#status').textContent=playerName(p)+' tung 6 — được thêm lượt!';}
+ else{turn=(turn+1)%count;rolled=false;document.querySelector('#status').textContent='Lượt '+playerName(turn)+' — hãy tung xúc xắc.';}
+ render();
+}
+document.querySelector('#start').onclick=start;document.querySelector('#count').onchange=()=>{document.querySelector('#status').textContent='Sẵn sàng: '+document.querySelector('#count').value+' người chơi. Bấm Bắt đầu ván mới.'};start();
+</script></body></html>
