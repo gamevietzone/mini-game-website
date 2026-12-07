@@ -1,42 +1,75 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cá ngựa nhiều người | GameZone</title>
+<title>Cá ngựa Online | GameZone Neon</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050611;color:#f4f4ff;font:16px system-ui}
-header,main{padding:14px}header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #34316c}
-a,button,select{background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none}
-select{background:#171a35;border:1px solid #414577}button:disabled{opacity:.35;cursor:not-allowed}
-.panel{max-width:900px;margin:10px auto;background:#0d1022;border:1px solid #34316c;border-radius:14px;padding:14px}
-.status{color:#67e8f9;font-weight:bold}.settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.track{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:15px 0}.cell{aspect-ratio:1;background:#161a35;border:1px solid #414577;border-radius:7px;display:grid;place-items:center;font-size:clamp(10px,2.5vw,20px);overflow:hidden}
-.p0{background:#164e75}.p1{background:#5b2176}.p2{background:#166534}.p3{background:#9a3412}.playerbox{border:1px solid #414577;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.active{border-color:#67e8f9;box-shadow:0 0 10px #164e75}.dice{font-size:24px;min-width:35px}
+:root{--bg:#080a18;--panel:#12162b;--border:#30375e;--cyan:#55eaff;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#191d42,#070813 65%);color:#f4f5ff;font:15px system-ui}
+header{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}header a{color:var(--cyan);text-decoration:none;font-weight:bold}h1{font-size:clamp(20px,4vw,28px);margin:0}
+main{max-width:1100px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 8px 24px #0005}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row label{font-weight:600}
+button,select,input{border:1px solid #414978;border-radius:10px;padding:10px 13px;background:#1a2040;color:#fff;font:inherit}
+button{cursor:pointer;background:linear-gradient(110deg,#6d28d9,#2563eb);font-weight:700}button:disabled{opacity:.32;cursor:not-allowed}.secondary{background:#242a48}.status{color:var(--cyan);font-weight:700;margin:12px 0}.hint{color:#aab2d8;font-size:13px}
+.game-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(260px,340px);gap:15px}
+.board{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,minmax(25px,1fr));aspect-ratio:1;gap:3px;padding:8px;background:#0b1020;border:1px solid #39436e;border-radius:16px;min-width:0}
+.tile{display:flex;align-items:center;justify-content:center;position:relative;border-radius:7px;background:#18203a;border:1px solid #293456;font-size:clamp(10px,2vw,19px);min-width:0}
+.tile.track{background:#202846}.tile.safe{outline:2px solid #fbbf24}.tile.center{grid-column:5/8;grid-row:5/8;background:conic-gradient(#e74c3c,#fbbf24,#22c55e,#3b82f6,#a855f7,#e74c3c);border-radius:12px;color:#0a1020;font-size:clamp(12px,2vw,22px);font-weight:900}
+.homes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;grid-column:1/12;grid-row:1/12;pointer-events:none}
+.home{border-radius:10px;display:flex;align-items:center;justify-content:center;border:2px solid #fff3;font-size:clamp(12px,2vw,22px);font-weight:bold}
+.home.red{background:#7f1d1d;grid-area:1/1/5/5}.home.blue{background:#1e3a8a;grid-area:1/8/5/12}.home.green{background:#14532d;grid-area:8/1/12/5}.home.yellow{background:#854d0e;grid-area:8/8/12/12}
+.board{position:relative}.homes{position:absolute;inset:8px;display:block}.home{position:absolute;width:36%;height:36%;display:flex;align-items:center;justify-content:center}.home.red{top:0;left:0}.home.blue{top:0;right:0}.home.green{bottom:0;left:0}.home.yellow{bottom:0;right:0}
+.players{display:grid;gap:8px}.player{border:1px solid var(--border);border-radius:12px;padding:10px;background:#0d1227}.player.active{border-color:var(--cyan);box-shadow:0 0 12px #1b7a9a55}.playerhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.token{font-size:22px}.dice{font-size:32px}.player button{margin-top:8px;width:100%}
+@media(max-width:760px){.game-layout{grid-template-columns:1fr}.board{max-width:560px;margin:auto;width:100%}}
 </style></head><body>
-<header><a href="index.html">⌂ Trang chủ</a><h2>🐎 Cá ngựa — 2, 3 hoặc 4 người</h2></header>
-<main><div class="panel">
-<div class="settings"><label for="count">Số người chơi:</label><select id="count"><option value="2">2 người</option><option value="3">3 người</option><option value="4" selected>4 người</option></select><button id="start">Bắt đầu ván mới</button></div>
-<p>Chọn số người, sau đó mỗi người bấm nút <b>Tung xúc xắc</b> ở khung của mình khi đến lượt. Mỗi người có 4 quân; cần tung 6 để ra quân. Đi đủ 40 bước để đưa quân về đích (bản luật mini).</p>
-<div class="status" id="status">Chọn số người và bắt đầu.</div><div id="players"></div><div class="track" id="track"></div><p id="summary"></p>
-</div></main>
+<header><a href="index.html">⌂ Trang chủ</a><h1>🐎 Cá ngựa Neon — Local & Online</h1></header>
+<main>
+<section class="panel">
+<div class="row"><label>Hình thức:</label><select id="mode"><option value="local">Chơi cùng máy</option><option value="online">Chơi online qua phòng</option></select>
+<label id="countLabel">Số người:</label><select id="count"><option>2</option><option>3</option><option selected>4</option></select>
+<button id="new">🎮 Ván mới</button></div>
+<div id="online" style="display:none;margin-top:12px">
+<div class="row"><input id="nick" placeholder="Tên người chơi" maxlength="18"><button id="create">Tạo phòng</button><input id="room" placeholder="Mã phòng (6 ký tự)" maxlength="6" style="text-transform:uppercase"><button id="join" class="secondary">Vào phòng</button></div>
+<p class="hint">Online cần cấu hình Firebase trong tệp này. Sau khi thiết lập, chủ phòng chia sẻ mã 6 ký tự cho bạn bè.</p>
+</div>
+<div class="status" id="status">Chọn hình thức chơi rồi bắt đầu.</div>
+</section>
+<div class="game-layout">
+<section class="panel"><div class="board" id="board">
+<div class="homes"><div class="home red">🔴 Chuồng Đỏ</div><div class="home blue">🔵 Chuồng Xanh</div><div class="home green">🟢 Chuồng Lục</div><div class="home yellow">🟡 Chuồng Vàng</div></div>
+<div class="tile center">🏆 ĐÍCH</div></div>
+<p class="hint">Bản mini phong cách bàn cờ: các quân chạy vòng đường đua; bấm xúc xắc đúng lượt để điều khiển.</p></section>
+<section class="panel"><h3>Người chơi & xúc xắc</h3><div id="players" class="players"></div></section>
+</div>
+</main>
 <script>
-const LEN=40,colors=['🔵','🟣','🟢','🟠'];let count=4,pos=[],turn=0,rolled=false,done=false,lastDie=[];
-function start(){count=+document.querySelector('#count').value;pos=Array.from({length:count},()=>[-1,-1,-1,-1]);lastDie=Array(count).fill('—');turn=0;rolled=false;done=false;document.querySelector('#status').textContent='Lượt '+playerName(turn)+' — hãy tung xúc xắc.';render()}
-function playerName(i){return 'Người chơi '+(i+1)}
-function render(){
- const boxes=document.querySelector('#players');boxes.innerHTML='';
- for(let p=0;p<count;p++){let b=document.createElement('div');b.className='playerbox'+(p===turn&&!done?' active':'');let label=document.createElement('span');label.innerHTML='<b>'+colors[p]+' '+playerName(p)+'</b> • Đích: '+pos[p].filter(x=>x===LEN).length+'/4 • Xúc xắc: <span class="dice">'+lastDie[p]+'</span>';
- let btn=document.createElement('button');btn.textContent='🎲 Tung xúc xắc — '+playerName(p);btn.disabled=done||rolled||p!==turn;btn.onclick=()=>roll(p);b.append(label,btn);boxes.appendChild(b)}
- let el=document.querySelector('#track');el.innerHTML='';
- for(let i=0;i<LEN;i++){let c=document.createElement('div');c.className='cell';let occupants=[];for(let p=0;p<count;p++){pos[p].forEach((v,k)=>{if(v===i)occupants.push(colors[p]+(k+1))})}
- c.textContent=occupants.length?occupants.join(' '):(i===0?'🏁':'·');if(occupants.length)c.classList.add('p'+(pos.findIndex(a=>a.includes(i))));el.appendChild(c)}
- document.querySelector('#summary').textContent=pos.map((a,p)=>colors[p]+' Người chơi '+(p+1)+': '+a.filter(x=>x===LEN).length+'/4 quân về đích').join(' • ');
+// Firebase Realtime Database config: fill these values from Firebase Console -> Project settings -> Your apps.
+const FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.firebaseio.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+const COLORS=['🔴','🔵','🟢','🟡'],NAMES=['Đỏ','Xanh','Lục','Vàng'],CLASSES=['red','blue','green','yellow'];
+const DIE=['⚀','⚁','⚂','⚃','⚄','⚅'];let count=4,players=[],turn=0,rolled=false,finished=false,onlineRoom=null,onlineMode=false;
+const $=id=>document.getElementById(id);
+function init(){count=+$('count').value;players=Array.from({length:count},(_,i)=>({name:'Người chơi '+(i+1),pos:[-1,-1,-1,-1],die:'—'}));turn=0;rolled=false;finished=false;onlineRoom=null;onlineMode=false;buildBoard();render();$('status').textContent='Lượt '+players[turn].name+' — tung xúc xắc để xuất quân.'}
+function buildBoard(){const b=$('board');b.querySelectorAll('.tile.track,.tile.safe').forEach(x=>x.remove());
+ // perimeter loop coordinates around 11x11, avoiding home zones: 40 cells
+ let coords=[];for(let c=4;c<=6;c++)coords.push([0,c]);for(let r=1;r<=3;r++)coords.push([r,6]);for(let r=4;r<=6;r++)coords.push([r,10]);for(let c=9;c>=7;c--)coords.push([6,c]);for(let c=6;c>=4;c--)coords.push([6,c]);for(let r=7;r<=9;r++)coords.push([r,4]);for(let c=3;c>=0;c--)coords.push([10,c]);for(let r=9;r>=7;r--)coords.push([r,0]);for(let r=6;r>=4;r--)coords.push([r,0]);for(let c=1;c<=3;c++)coords.push([4,c]);
+ coords=coords.slice(0,40);
+ coords.forEach((xy,i)=>{let t=document.createElement('div');t.className='tile track'+([0,10,20,30].includes(i)?' safe':'');t.style.gridRow=xy[0]+1;t.style.gridColumn=xy[1]+1;t.dataset.index=i;t.textContent=[0,10,20,30].includes(i)?'✦':'·';b.appendChild(t)});
 }
-function roll(p){if(done||rolled||p!==turn)return;rolled=true;let n=1+Math.floor(Math.random()*6);lastDie[p]=n;document.querySelector('#status').textContent=playerName(p)+' tung được '+n+'.';
- let choices=pos[p].map((v,i)=>({v,i})).filter(x=>x.v<LEN&&(x.v<0?n===6:x.v+n<=LEN));
- if(choices.length){let pick=choices.sort((a,b)=>b.v-a.v)[0];pos[p][pick.i]=pick.v<0?0:pick.v+n;}
- if(pos[p].every(v=>v===LEN)){done=true;document.querySelector('#status').textContent='🏆 '+playerName(p)+' thắng ván!';}
- else if(n===6){rolled=false;document.querySelector('#status').textContent=playerName(p)+' tung 6 — được thêm lượt!';}
- else{turn=(turn+1)%count;rolled=false;document.querySelector('#status').textContent='Lượt '+playerName(turn)+' — hãy tung xúc xắc.';}
- render();
+function render(){let root=$('players');root.innerHTML='';players.forEach((p,i)=>{let card=document.createElement('div');card.className='player'+(i===turn&&!finished?' active':'');let head=document.createElement('div');head.className='playerhead';head.innerHTML='<strong>'+COLORS[i]+' '+p.name+'</strong><span class="dice">'+(typeof p.die==='number'?DIE[p.die-1]:p.die)+'</span>';card.appendChild(head);let tokens=document.createElement('div');tokens.className='row';tokens.style.marginTop='6px';p.pos.forEach((v,j)=>{let span=document.createElement('span');span.className='token';span.title='Quân '+(j+1);span.textContent=v<0?'🐴':v>=40?'🏁':COLORS[i];tokens.appendChild(span)});card.appendChild(tokens);let btn=document.createElement('button');btn.textContent='🎲 Tung xúc xắc — '+p.name;btn.disabled=finished||rolled||i!==turn;btn.onclick=()=>roll(i);card.appendChild(btn);root.appendChild(card)});
+ $('countLabel').style.display=$('mode').value==='local'?'inline':'none';$('count').style.display=$('mode').value==='local'?'inline':'none';}
+function roll(i){if(finished||rolled||i!==turn)return;let n=1+Math.floor(Math.random()*6);players[i].die=n;rolled=true;
+ let options=players[i].pos.map((v,j)=>({v,j})).filter(x=>x.v<40&&(x.v<0?n===6:x.v+n<=40));
+ if(options.length){let piece=options.sort((a,b)=>b.v-a.v)[0];players[i].pos[piece.j]=piece.v<0?0:piece.v+n;
+ // capture opposing pawn on same square
+ players.forEach((other,k)=>{if(k!==i)other.pos=other.pos.map(v=>v===players[i].pos[piece.j]&&v<40?-1:v)});
+ }
+ if(players[i].pos.every(v=>v===40)){finished=true;$('status').textContent='🏆 '+players[i].name+' chiến thắng!';}
+ else if(n===6){rolled=false;$('status').textContent=players[i].name+' tung 6 — được thêm lượt!';}
+ else{turn=(turn+1)%count;rolled=false;$('status').textContent='Lượt '+players[turn].name+' — tung xúc xắc.'}
+ render();drawTokens();
 }
-document.querySelector('#start').onclick=start;document.querySelector('#count').onchange=()=>{document.querySelector('#status').textContent='Sẵn sàng: '+document.querySelector('#count').value+' người chơi. Bấm Bắt đầu ván mới.'};start();
+function drawTokens(){document.querySelectorAll('.tile.track').forEach(t=>{let ix=+t.dataset.index;let tags=[];players.forEach((p,i)=>p.pos.forEach((v,j)=>{if(v===ix)tags.push(COLORS[i]+(j+1))}));t.textContent=tags.length?tags.join(' '):([0,10,20,30].includes(ix)?'✦':'·')})}
+$('mode').onchange=()=>{$('online').style.display=$('mode').value==='online'?'block':'none';$('status').textContent=$('mode').value==='online'?'Online cần thiết lập Firebase để tạo phòng thực.':'Chơi cùng máy';render()};
+$('new').onclick=()=>{if($('mode').value==='online'){$('status').textContent='Để tạo/join phòng online, hãy cấu hình Firebase trong file game-ca-ngua-ai.html trước.';return}init()};
+$('create').onclick=()=>alert('Cần cấu hình Firebase Realtime Database trong FIREBASE_CONFIG trước khi tạo phòng online.');
+$('join').onclick=()=>alert('Cần cấu hình Firebase Realtime Database trong FIREBASE_CONFIG trước khi vào phòng online.');
+$('count').onchange=init;init();
 </script></body></html>
