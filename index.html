@@ -14,7 +14,23 @@ header{position:sticky;top:0;z-index:5;background:#0b1020ed;border-bottom:1px so
 .body{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}.body h3{margin:0;font-size:18px}.body p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.tag{font-size:12px;color:#c5caff}.launch{display:block;text-decoration:none;text-align:center;background:var(--accent);color:#101326;font-weight:800;padding:10px;border-radius:10px;margin-top:7px}.launch:hover{filter:brightness(1.1)}.empty{display:none;text-align:center;padding:30px;color:var(--muted)}
 footer{text-align:center;border-top:1px solid var(--line);margin-top:40px;padding:24px;color:var(--muted);font-size:13px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.grid{gap:10px}.art{height:115px;font-size:48px}.body{padding:11px}.hero{padding:22px}}
-</style></head><body>
+</style>
+<style id="neon-upgrade">
+:root{--bg:#050611;--panel:#0d1022;--line:#262b58;--txt:#f4f4ff;--muted:#a6acd0;--accent:#8b5cf6}
+body{background:radial-gradient(ellipse at 15% 0%,#17134a 0,transparent 38%),radial-gradient(ellipse at 85% 10%,#071d48 0,transparent 35%),#050611}
+header{background:rgba(5,6,17,.88);border-bottom:1px solid #29265b;box-shadow:0 5px 30px #6d28d933}
+.logo{letter-spacing:1.5px;text-shadow:0 0 16px #8b5cf6}.logo span{color:#22d3ee;text-shadow:0 0 15px #22d3ee}
+.search{background:#0b0e20;border-color:#37316d;box-shadow:inset 0 0 15px #8b5cf611}.search:focus-within{border-color:#22d3ee;box-shadow:0 0 18px #22d3ee33}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#15113a,#0b1630 58%,#20103a);border-color:#4b3a9a;box-shadow:0 0 35px #7c3aed22,inset 0 0 30px #22d3ee0b}
+.hero:after{content:'✦';position:absolute;right:7%;top:15%;font-size:90px;color:#22d3ee22;text-shadow:0 0 35px #22d3ee;pointer-events:none}.hero h1{background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);background-clip:text;color:transparent;text-shadow:0 0 22px #8b5cf633}
+.filter{background:#0c1024;border-color:#39336e;transition:.2s}.filter.active,.filter:hover{background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;border-color:#a78bfa;box-shadow:0 0 18px #7c3aed66}
+.card{background:linear-gradient(160deg,#10152b,#0a0d1b);border-color:#282d58;box-shadow:0 8px 25px #0005;transition:transform .22s,border-color .22s,box-shadow .22s}.card:hover{transform:translateY(-6px);border-color:#22d3ee;box-shadow:0 0 24px #22d3ee2b,0 14px 28px #0006}
+.art{background:radial-gradient(circle at 50% 45%,#29206b,#0b1530 70%);text-shadow:0 0 22px #a78bfa;position:relative}.art.green{background:radial-gradient(circle,#064e3b,#07152b 72%)}.art.orange{background:radial-gradient(circle,#55245d,#0c1430 72%)}.art.pink{background:radial-gradient(circle,#55205e,#101331 72%)}.art.blue{background:radial-gradient(circle,#0b4774,#101331 72%)}
+.body h3{color:#eef2ff}.tag{color:#67e8f9;letter-spacing:1.4px}.launch{background:linear-gradient(100deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 0 16px #7c3aed44;transition:.2s}.launch:hover{filter:brightness(1.2);box-shadow:0 0 22px #22d3ee66;transform:translateY(-1px)}
+.heading h2{color:#e0e7ff;text-shadow:0 0 14px #8b5cf644}.heading span{color:#67e8f9}footer{border-color:#262b58}
+@media(max-width:480px){.hero:after{font-size:55px;right:4%}}
+</style>
+</head><body>
 <header><div class="nav"><div class="logo">🎮 GAME<span>ZONE</span></div><label class="search">🔎 <input id="q" placeholder="Tìm game..." aria-label="Tìm game"></label></div></header>
 <main><section class="hero"><h1>Chơi game mini, vui mỗi ngày!</h1><p>Chọn game, nhấn chơi và thử lập kỷ lục mới. Các trò chơi chạy ngay trong trình duyệt.</p></section>
 <div class="filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="arcade">🕹️ Arcade</button><button class="filter" data-filter="puzzle">🧩 Giải đố</button><button class="filter" data-filter="classic">🎯 Cổ điển</button></div>
