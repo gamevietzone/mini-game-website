@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GameZone — Kho game mini</title><meta name="description" content="Chơi game mini miễn phí trên trình duyệt.">
+<title>GameViet — Cổng game mini miễn phí</title>
+<meta name="description" content="GameViet: chơi game mini miễn phí trên trình duyệt. Khám phá game arcade, giải đố, cờ và game 2 người.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#050611">
+<link rel="canonical" href="https://gameviet.gamevietzone.workers.dev/">
+<meta property="og:type" content="website"><meta property="og:title" content="GameViet — Cổng game mini miễn phí">
+<meta property="og:description" content="Khám phá và chơi game mini miễn phí ngay trên trình duyệt.">
+<meta property="og:url" content="https://gameviet.gamevietzone.workers.dev/">
+<meta property="og:site_name" content="GameViet">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GameViet","url":"https://gameviet.gamevietzone.workers.dev/","inLanguage":"vi","description":"Cổng game mini miễn phí trên trình duyệt."}</script>
 <style>
 :root{--bg:#0b1020;--panel:#151e35;--line:#2a385b;--txt:#f3f6ff;--muted:#aab6d3;--accent:#8b7cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b4c,#0b1020 60%);color:var(--txt);font:16px system-ui,Segoe UI,sans-serif}
@@ -30,12 +40,20 @@ header{background:rgba(5,6,17,.88);border-bottom:1px solid #29265b;box-shadow:0 
 .heading h2{color:#e0e7ff;text-shadow:0 0 14px #8b5cf644}.heading span{color:#67e8f9}footer{border-color:#262b58}
 @media(max-width:480px){.hero:after{font-size:55px;right:4%}}
 </style>
-</head><body>
-<header><div class="nav"><div class="logo">🎮 GAME<span>ZONE</span></div><label class="search">🔎 <input id="q" placeholder="Tìm game..." aria-label="Tìm game"></label></div></header>
-<main><section class="hero"><h1>Chơi game mini, vui mỗi ngày!</h1><p>Chọn game, nhấn chơi và thử lập kỷ lục mới. Các trò chơi chạy ngay trong trình duyệt.</p></section>
+<style>
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.hero-actions .launch{margin:0;padding:12px 18px}.hero-note{font-size:13px;color:#a6acd0}
+.ad-slot{margin:28px auto;padding:18px;min-height:90px;max-width:970px;border:1px dashed #4b3a9a;border-radius:14px;text-align:center;background:#0b0e20;color:#a6acd0}.ad-slot span{font-size:11px;letter-spacing:2px;color:#67e8f9}.ad-slot p{margin:7px 0;font-size:13px}
+.site-info{margin:26px 0;padding:20px;border:1px solid #262b58;border-radius:16px;background:#0d1022}.site-info h2{font-size:20px;margin:0 0 8px}.site-info p{color:#a6acd0;line-height:1.65;margin:0}
+footer nav{margin:12px 0}footer a{color:#a5b4fc;text-decoration:none}footer a:hover{color:#67e8f9}footer small{display:block;margin-top:8px}
+.card[hidden]{display:none}
+@media(max-width:480px){.hero-actions{align-items:stretch;flex-direction:column}.hero-note{text-align:center}}
+</style></head><body>
+<header><div class="nav"><div class="logo">🎮 GAME<span>VIET</span></div><label class="search">🔎 <input id="q" placeholder="Tìm game..." aria-label="Tìm game"></label></div></header>
+<main><section class="hero"><h1>GameViet — Chơi vui mỗi ngày!</h1><p>Khám phá game mini miễn phí, thử thách bạn bè và chinh phục kỷ lục. Chơi trực tiếp trên trình duyệt, không cần cài đặt.</p>
+<div class="hero-actions"><a href="#games" class="launch">🎮 Khám phá game</a><span class="hero-note">✨ 10+ trò chơi • Miễn phí • Thân thiện mobile</span></div></section>
 <div class="filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="arcade">🕹️ Arcade</button><button class="filter" data-filter="puzzle">🧩 Giải đố</button><button class="filter" data-filter="classic">🎯 Cổ điển</button></div>
-<div class="heading"><h2>🔥 Thư viện game</h2><span id="count">10 game</span></div>
-<section class="grid" id="grid">
+<div class="heading" id="games"><h2>🔥 Thư viện game</h2><span id="count">13 game</span></div>
+<section class="grid" id="grid" aria-label="Danh sách trò chơi">
 <article class="card" data-cat="arcade" data-search="ne chuong ngai vat space dodge spaceship"><div class="art">🚀</div><div class="body"><h3>Né Chướng Ngại Vật</h3><span class="tag">ARCADE</span><p>Lái phi thuyền né thiên thạch, tích điểm và phá kỷ lục.</p><a class="launch" href="game-ne-chuong-ngai-vat.html">▶ Chơi ngay</a></div></article>
 <article class="card" data-cat="classic" data-search="snake ran san moi"><div class="art green">🐍</div><div class="body"><h3>Snake — Rắn săn mồi</h3><span class="tag">CỔ ĐIỂN</span><p>Ăn mồi, dài ra và đừng tự đâm vào mình.</p><a class="launch" href="game-snake.html">▶ Chơi ngay</a></div></article>
 <article class="card" data-cat="puzzle" data-search="memory match lat the ghi nho"><div class="art pink">🧠</div><div class="body"><h3>Memory Match</h3><span class="tag">GIẢI ĐỐ</span><p>Lật thẻ tìm các cặp hình giống nhau trong ít lượt nhất.</p><a class="launch" href="game-memory.html">▶ Chơi ngay</a></div></article>
@@ -47,9 +65,16 @@ header{background:rgba(5,6,17,.88);border-bottom:1px solid #29265b;box-shadow:0 
 <article class="card" data-cat="classic" data-search="ca ngua ludo horse race 4 nguoi truyen thong"><div class="art orange">🐎🎲</div><div class="body"><h3>Cá ngựa truyền thống — 4 người</h3><span class="tag">CỜ • 4 NGƯỜI</span><p>Mỗi người 4 quân; tung 6 ra quân, ăn quân, đi đường về và đưa đủ quân vào chuồng.</p><a class="launch" href="game-ca-ngua-ai.html">▶ Chơi ngay</a></div></article><article class="card" data-cat="classic" data-search="tien len mien nam cards dau may"><div class="art pink">🃏♠️</div><div class="body"><h3>Tiến lên miền Nam — đấu máy</h3><span class="tag">BÀI • VS MÁY</span><p>Đấu bài lẻ với máy. Bản mini, chưa đủ tổ hợp luật chính thức.</p><a class="launch" href="game-tien-len-ai.html">▶ Chơi ngay</a></div></article>
 <article class="card" data-cat="classic" data-search="caro 15x15 co caro gom 5 dau may"><div class="art blue">⭕❌</div><div class="body"><h3>Caro 15×15 — đấu máy</h3><span class="tag">CỜ • VS MÁY</span><p>Bàn cờ rộng 15×15, nối 5 quân để thắng.</p><a class="launch" href="game-caro-15-ai.html">▶ Chơi ngay</a></div></article>
 <article class="card" data-cat="classic" data-search="ca ngua ludo dau may ai"><div class="art orange">🐎🎲</div><div class="body"><h3>Cá ngựa — chơi với máy</h3><span class="tag">CỜ • VS MÁY</span><p>Bạn đấu với máy, mỗi bên 4 quân.</p><a class="launch" href="game-ca-ngua-ai.html">▶ Chơi ngay</a></div></article></section><div class="empty" id="empty">Không tìm thấy game. Thử từ khóa khác nhé.</div></main>
-<footer>GameZone • Mini games trên trình duyệt • Bản thử nghiệm</footer>
+<section class="ad-slot" aria-label="Vị trí quảng cáo"><span>VỊ TRÍ QUẢNG CÁO</span><p>Quảng cáo có thể xuất hiện tại đây sau khi website được phê duyệt bởi đối tác quảng cáo.</p></section>
+<section class="site-info"><h2>Chơi game mini miễn phí trên GameViet</h2><p>GameViet là cổng trò chơi trình duyệt với các game arcade, giải đố, cờ cổ điển và game dành cho hai người. Chọn trò chơi yêu thích, mở trang game và bắt đầu giải trí.</p></section>
+<footer><div>🎮 GameViet • Cổng game mini trên trình duyệt</div><nav><a href="about.html">Giới thiệu</a> · <a href="contact.html">Liên hệ</a> · <a href="privacy.html">Chính sách bảo mật</a> · <a href="terms.html">Điều khoản</a> · <a href="stats.html">Thống kê cục bộ</a></nav><small>© <span id="year"></span> GameViet. Game giải trí miễn phí.</small></footer>
 <script>
 let cat='all';const cards=[...document.querySelectorAll('.card')],q=document.getElementById('q');
 function update(){let term=q.value.trim().toLowerCase(),n=0;cards.forEach(c=>{let ok=(cat==='all'||c.dataset.cat===cat)&&c.dataset.search.includes(term);c.style.display=ok?'flex':'none';if(ok)n++});document.getElementById('count').textContent=n+' game';document.getElementById('empty').style.display=n?'none':'block'}
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.filter;update()});q.oninput=update;
+document.getElementById('year').textContent=new Date().getFullYear();
+// Local-only play counters; analytics data stays in this browser until a server analytics service is configured.
+document.querySelectorAll('.launch[href^="game-"]').forEach(a=>a.addEventListener('click',()=>{
+ try{const k='gameviet_play_counts_v1',data=JSON.parse(localStorage.getItem(k)||'{}');const slug=a.getAttribute('href');data[slug]=(data[slug]||0)+1;data.total=(data.total||0)+1;localStorage.setItem(k,JSON.stringify(data));}catch(e){}
+}));
 </script></body></html>

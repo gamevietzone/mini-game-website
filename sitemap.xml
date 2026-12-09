@@ -1,16 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gamevietzone.github.io/mini-game-website/</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-ne-chuong-ngai-vat.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-snake.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-memory.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-breakout.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-pong.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-mole.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-lets-farm.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-bai-2-nguoi.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-co-caro-2-nguoi.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-tien-len-ai.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-caro-15-ai.html</loc></url>
-  <url><loc>https://gamevietzone.github.io/mini-game-website/game-ca-ngua-ai.html</loc></url>
-</urlset>
+<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://gameviet.gamevietzone.workers.dev/</loc></url>\n  <url><loc>https://gameviet.gamevietzone.workers.dev/about.html</loc></url>\n  <url><loc>https://gameviet.gamevietzone.workers.dev/contact.html</loc></url>\n  <url><loc>https://gameviet.gamevietzone.workers.dev/privacy.html</loc></url>\n  <url><loc>https://gameviet.gamevietzone.workers.dev/terms.html</loc></url>\n</urlset>\n
